@@ -2,7 +2,7 @@
 
 ## Intent
 
-A reusable lookup layer for Second Life AI characters and their furniture. One catalog serves many furniture items, avatars, and scene roles; do not hard-code a character or assume that a particular native seat is the scene leader.
+A reusable record format for Second Life AI characters. Every actual furniture item has its own identity, menu hierarchy, observed motion, prerequisites, and possible transitions. Do not assume that similar labels on different furniture produce the same result. Do not hard-code a character or assume that a particular native seat is the scene leader.
 
 ## Lookup and evidence
 
@@ -22,9 +22,15 @@ Each furniture profile has an ID, display name, known version or null, completen
 - required participant count, prop requirements and other prerequisites, where verified;
 - trigger capability (direct, manual UI, or unknown), plus manual navigation where documented;
 - result check and evidence reference, without publishing private recordings;
+- documented entry and exit states, compatible follow-up actions, and independently verified transitions (unknown until tested);
+- optional example scene beats and branching choices for ordinary interactions; distinguish creative suggestions from proven native behavior;
 - uncertainty notes.
 
 Unknown values are null. The index links to each profile and marks incomplete profiles explicitly. Historical observations are not proof that current scripts or a newer furniture version behave identically. Do not mark an entry complete without verifying both motion and operational requirements.
+
+## Scene planning
+
+Before a scene, select the exact item and load its specific profile. A reusable scene plan expresses intent, available actions, conditions, possible next steps and fallback paths. Adapt to the participant's response instead of following a rigid sequence; stop or ask for clarification when a transition, request, or current state is unknown. Keep proposed flows separate from the evidence of actual furniture operation.
 
 ## Suggested controller behavior
 
