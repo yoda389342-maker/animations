@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "id": "moon-song-executive-desk",
+      "display_name": "Moon Song Executive Desk",
+      "version": null,
+      "path": "catalog/moon-song-executive-desk.json",
+      "completeness": "partial",
+      "action_count": 9
+    },
+    {
+      "id": "good-moaning-cataclysmic-bed",
+      "display_name": "Good Moaning Cataclysmic Bed",
+      "version": "2.1",
+      "path": "catalog/good-moaning-cataclysmic-bed.json",
+      "completeness": "awaiting_source",
+      "action_count": 0
+    }
+  ]
+}
