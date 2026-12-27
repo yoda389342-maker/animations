@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "profile_id": "moon-song-executive-desk",
+  "display_name": "Moon Song Executive Desk",
+  "version": null,
+  "completeness": "partial",
+  "scope": "Starter subset of non-graphic office animations. Historical catalog observations only; not an exhaustive product catalog or a runtime integration.",
+  "actions": [
+    {
+      "id": "desktop_crosslegged",
+      "native_menu_path": [
+        "Boss",
+        "Monarch"
+      ],
+      "native_slot": "Boss",
+      "menu_evidence": "documented",
+      "motion_evidence": "historically_observed",
+      "description": "Avatar sits upright and cross-legged on the desktop; relaxed hand gestures face the other participant.",
+      "tags": [
+        "seated",
+        "desk",
+        "conversation",
+        "composed"
+      ],
+      "participants_required": null,
+      "required_props": null,
+      "additional_prerequisites": null,
+      "trigger_capability": "unknown",
+      "manual_instruction": "Moon Song Executive Desk → Boss → Monarch",
+      "result_check": "Avatar sits on the desktop, not the chair, with legs crossed.",
+      "evidence": {
+        "type": "prior walkthrough catalog",
+        "reference": "October 18 main walkthrough 00:06–00:13",
+        "reverified": false
+      },
+      "notes": "Live trigger availability, current furniture version and prerequisites are unverified."
+    },
+    {
+      "id": "chair_feet_on_desk",
+      "native_menu_path": [
+        "Boss",
+        "Feet Up"
+      ],
+      "native_slot": "Boss",
+      "menu_evidence": "documented",
+      "motion_evidence": "historically_observed",
+      "description": "Avatar reclines in the chair with both feet resting on the desktop.",
+      "tags": [
+        "seated",
+        "relaxed",
+        "waiting"
+      ],
+      "participants_required": null,
+      "required_props": null,
+      "additional_prerequisites": null,
+      "trigger_capability": "unknown",
+      "manual_instruction": "Moon Song Executive Desk → Boss → Feet Up",
+      "result_check": "Both feet rest on desk while avatar remains seated in chair.",
+      "evidence": {
+        "type": "prior walkthrough catalog",
+        "reference": "October 18 main walkthrough 00:15–00:17",
+        "reverified": false
+      },
+      "notes": "Live trigger availability, current furniture version and prerequisites are unverified."
+    },
+    {
+      "id": "head_in_hands",
+      "native_menu_path": [
+        "Boss",
+        "Headache"
+      ],
+      "native_slot": "Boss",
+      "menu_evidence": "documented",
+      "motion_evidence": "historically_observed",
+      "description": "Avatar hunches forward behind the desk with both hands near the head and face.",
+      "tags": [
+        "seated",
+        "pause",
+        "headache"
+      ],
+      "participants_required": null,
+      "required_props": null,
+      "additional_prerequisites": null,
+      "trigger_capability": "unknown",
+      "manual_instruction": "Moon Song Executive Desk → Boss → Headache",
+      "result_check": "Avatar is hunched with head held or covered by hands.",
+      "evidence": {
+        "type": "prior walkthrough catalog",
+        "reference": "October 18 main walkthrough 00:18–00:20",
+        "reverified": false
+      },
+      "notes": "Live trigger availability, current furniture version and prerequisites are unverified."
+    },
+    {
+      "id": "desk_writing",
+      "native_menu_path": [
+        "Boss",
+        "Writing"
+      ],
+      "native_slot": "Boss",
+      "menu_evidence": "documented",
+      "motion_evidence": "historically_observed",
+      "description": "Avatar leans over the desk and makes repeated writing motions over visible paper.",
+      "tags": [
+        "seated",
+        "working",
+        "writing"
+      ],
+      "participants_required": null,
+      "required_props": null,
+      "additional_prerequisites": null,
+      "trigger_capability": "unknown",
+      "manual_instruction": "Moon Song Executive Desk → Boss → Writing",
+      "result_check": "Visible paper and repeated writing hand motion.",
+      "evidence": {
+        "type": "prior walkthrough catalog",
+        "reference": "October 18 main walkthrough around 00:21",
+        "reverified": false
+      },
+      "notes": "Paper appeared in historical observation; external prop requirement is unknown."
+    },
+    {
+      "id": "desk_computer_work",
+      "native_menu_path": [
+        "Boss",
+        "Computer"
+      ],
+      "native_slot": "Boss",
+      "menu_evidence": "documented",
+      "motion_evidence": "historically_observed",
+      "description": "Avatar sits behind the desk, oriented toward an open computer.",
+      "tags": [
+        "seated",
+        "working",
+        "computer"
+      ],
+      "participants_required": null,
+      "required_props": null,
+      "additional_prerequisites": null,
+      "trigger_capability": "unknown",
+      "manual_instruction": "Moon Song Executive Desk → Boss → Computer",
+      "result_check": "Visible open computer and avatar oriented toward it.",
+      "evidence": {
+        "type": "prior walkthrough catalog",
+        "reference": "October 18 main walkthrough 00:34–00:40",
+        "reverified": false
+      },
+      "notes": "Live trigger availability, current furniture version and prerequisites are unverified."
+    },
+    {
+      "id": "desk_phone_call",
+      "native_menu_path": [
+        "Boss",
+        "Phone Call"
+      ],
+      "native_slot": "Boss",
+      "menu_evidence": "documented",
+      "motion_evidence": "historically_observed",
+      "description": "Avatar sits behind the desk, one hand near the ear and the other gesturing.",
+      "tags": [
+        "seated",
+        "phone",
+        "conversation"
+      ],
+      "participants_required": null,
+      "required_props": null,
+      "additional_prerequisites": null,
+      "trigger_capability": "unknown",
+      "manual_instruction": "Moon Song Executive Desk → Boss → Phone Call",
+      "result_check": "Phone-to-ear posture while seated.",
+      "evidence": {
+        "type": "prior walkthrough catalog",
+        "reference": "October 18 main walkthrough around 01:40",
+        "reverified": false
+      },
+      "notes": "Live trigger availability, current furniture version and prerequisites are unverified."
+    },
+    {
+      "id": "desk_phone_game",
+      "native_menu_path": [
+        "Boss",
+        "Phone Game"
+      ],
+      "native_slot": "Boss",
+      "menu_evidence": "documented",
+      "motion_evidence": "historically_observed",
+      "description": "Avatar looks down at both hands held in front of the body as if using a handheld device.",
+      "tags": [
+        "seated",
+        "phone",
+        "downtime"
+      ],
+      "participants_required": null,
+      "required_props": null,
+      "additional_prerequisites": null,
+      "trigger_capability": "unknown",
+      "manual_instruction": "Moon Song Executive Desk → Boss → Phone Game",
+      "result_check": "Both hands in front and downward gaze.",
+      "evidence": {
+        "type": "prior walkthrough catalog",
+        "reference": "October 18 main walkthrough around 01:50",
+        "reverified": false
+      },
+      "notes": "Live trigger availability, current furniture version and prerequisites are unverified."
+    },
+    {
+      "id": "desktop_slanted",
+      "native_menu_path": [
+        "Employee",
+        "Slanted"
+      ],
+      "native_slot": "Employee",
+      "menu_evidence": "documented",
+      "motion_evidence": "historically_observed",
+      "description": "Avatar sits at the edge of the desk with an angled torso, a supporting hand on the desk and legs hanging from the edge.",
+      "tags": [
+        "seated",
+        "desk",
+        "waiting",
+        "conversation"
+      ],
+      "participants_required": null,
+      "required_props": null,
+      "additional_prerequisites": null,
+      "trigger_capability": "unknown",
+      "manual_instruction": "Moon Song Executive Desk → Employee → Slanted",
+      "result_check": "Angled seated pose on desktop edge with bracing arm.",
+      "evidence": {
+        "type": "prior walkthrough catalog",
+        "reference": "October walkthrough, employee branch; exact timestamp not retained",
+        "reverified": false
+      },
+      "notes": "Live trigger availability, current furniture version and prerequisites are unverified."
+    },
+    {
+      "id": "desk_taking_notes",
+      "native_menu_path": [
+        "Employee",
+        "Taking Notes"
+      ],
+      "native_slot": "Employee",
+      "menu_evidence": "documented",
+      "motion_evidence": "historically_observed",
+      "description": "Avatar holds hands forward in a note-taking posture, looking down toward the work area.",
+      "tags": [
+        "working",
+        "writing",
+        "meeting"
+      ],
+      "participants_required": null,
+      "required_props": null,
+      "additional_prerequisites": null,
+      "trigger_capability": "unknown",
+      "manual_instruction": "Moon Song Executive Desk → Employee → Taking Notes",
+      "result_check": "Forward writing posture and lowered gaze.",
+      "evidence": {
+        "type": "prior walkthrough catalog",
+        "reference": "October walkthrough, employee branch; exact timestamp not retained",
+        "reverified": false
+      },
+      "notes": "Live trigger availability, current furniture version and prerequisites are unverified."
+    }
+  ],
+  "controls": [
+    {
+      "native_menu_path": [
+        "Employee",
+        "Stand"
+      ],
+      "status": "menu_known",
+      "trigger_capability": "unknown"
+    },
+    {
+      "native_menu_path": [
+        "Boss",
+        "Back"
+      ],
+      "status": "menu_known",
+      "trigger_capability": "unknown"
+    },
+    {
+      "native_menu_path": [
+        "Employee",
+        "Back"
+      ],
+      "status": "menu_known",
+      "trigger_capability": "unknown"
+    }
+  ],
+  "gaps": [
+    "Live version and runtime trigger support are unverified.",
+    "Per-action occupancy and any external props must be confirmed.",
+    "Other actions and conflicting Talking observations are not in this starter subset."
+  ]
+}
