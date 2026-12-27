@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "profile_id": "good-moaning-cataclysmic-bed",
+  "display_name": "Good Moaning Cataclysmic Bed",
+  "version": "2.1",
+  "completeness": "awaiting_source",
+  "scope": "Product identity only. No per-action catalog verified.",
+  "actions": [],
+  "controls": [],
+  "gaps": [
+    "Exact menu hierarchy and verified animation descriptions are not available in the public information checked.",
+    "Obtain authorized, reviewed source metadata before entering actions.",
+    "No runtime integration tested."
+  ]
+}
