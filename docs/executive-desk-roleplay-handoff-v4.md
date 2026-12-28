@@ -68,7 +68,7 @@ Give is an inventory event, not an animation. Keep it separate from scene poses.
 
 Write one suggested interactive, character-driven Second Life roleplay for two adult fictional participants at an executive desk (Brad and Lana are optional fictional role names). Build a coherent scene with a beginning, a developing situation, a satisfying resolution and optional branches; choose a premise such as an unexpected meeting, a project deadline, or an end-of-day conversation.
 
-Use as many **appropriate, distinct, evidenced actions** from the seating and social menus above as naturally support the story; do not force an animation just to increase coverage. An action should follow from dialogue or a meaningful scene beat. Keep the relationship and tone adaptable, non-graphic, and mutually agreed; the user controls their own participant's choices and can decline or end any interaction.
+Use as many **appropriate, distinct, evidenced actions** from the seating and social menus above as naturally support the story; do not force an animation just to increase coverage. An action should follow from dialogue or a meaningful scene beat. Creative premise, tone, and characterization are for the user to specify separately from this technical catalog. Each participant controls their own choices and can decline or end any interaction.
 
 Format the result in two parts:
 
