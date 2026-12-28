@@ -37,7 +37,7 @@ Back is navigation and should not be used as a pose. A dialog relocation around 
 
 ## Cuddle menu: nine visible animation labels
 
-This is a two-participant social/affection menu. For any suggested scene, check mutual agreement before using a paired pose; allow either participant to decline or stop. Descriptions are neutral and not a prescription.
+This is a two-participant social/affection menu. Descriptions are observations of the furniture, not prescriptions for dialogue or scene tone.
 
 | Visible button | Approx. source seconds | Observed result | Evidence |
 |---|---:|---|---|
@@ -66,22 +66,22 @@ Give is an inventory event, not an animation. Keep it separate from scene poses.
 
 ## Project creative direction and division of responsibilities
 
-The AI Bot Executive Desk project is an adult, consensual BDSM-themed Second Life companion experience centered on furniture-enabled roleplay, including negotiated dominant/submissive dynamics and spanking-desk themes. It is not intended to be a conventional office simulation. All participants are adults; participation, boundaries, safewords, and immediate stop controls are fundamental requirements.
+The AI Bot Executive Desk project is an adult BDSM-themed Second Life companion experience centered on fictional, furniture-enabled roleplay, including dominant/submissive dynamics and spanking-desk themes. It is not a conventional office simulation or real-world activity guidance. Creative scenes should preserve immersion and characterization; no mandatory safeword dialogue, negotiation scene, or repeated out-of-character boundary discussion is specified by this technical catalog. Actual users retain ordinary in-world control to stop, stand, leave, or end an interaction.
 
-- **ChatGPT / technical layer:** Maintain factual animation evidence, menu mappings, participant bindings, scene state, consent and stop controls, branching, validation, and integration of user-supplied narrative metadata.
+- **ChatGPT / technical layer:** Maintain factual animation evidence, menu mappings, participant bindings, scene state, user-controlled stop and exit behavior, branching, validation, and integration of user-supplied narrative metadata.
 - **External creative authoring (Venice):** The user manages narrative authorship and sets the desired creative tone directly in Venice. Technical handoffs should preserve the adult BDSM project context, not substitute an unrelated office theme. The technical catalog itself does not specify or generate graphic sexual prose.
-- **Integration boundary:** Keep externally authored narrative separate from the verified control catalog. Do not confuse fictional scene directions with tested furniture capabilities; no scene beat supersedes participant agreement or stop controls.
+- **Integration boundary:** Keep externally authored narrative separate from the verified control catalog. Do not confuse fictional scene directions with tested furniture capabilities; fictional dialogue does not change the actual user's ability to stop or exit.
 
 ## Creative-writing brief for Venice
 
-The technical reference supports an interactive, character-driven roleplay for two adult fictional participants at the Executive Desk. Preserve the project context above and the user's separately supplied creative direction. Use a coherent beginning, development, resolution, and optional branches. The participants' established roles and agreed boundaries govern the scene.
+The technical reference supports an interactive, character-driven roleplay for two adult fictional participants at the Executive Desk. Preserve the project context above and the user's separately supplied creative direction. Use a coherent beginning, development, resolution, and optional branches. The fictional participants' established roles and the user's separately supplied creative direction govern the narrative tone.
 
-Use as many **appropriate, distinct, evidenced actions** from the seating and social menus above as naturally support the story; do not force an animation just to increase coverage. An action should follow from dialogue or a meaningful scene beat. Creative premise, tone, and characterization are for the user to specify separately from this technical catalog. Each participant controls their own choices and can decline or end any interaction.
+Use as many **appropriate, distinct, evidenced actions** from the seating and social menus above as naturally support the story; do not force an animation just to increase coverage. An action should follow from dialogue or a meaningful scene beat. Creative premise, tone, and characterization are for the user to specify separately from this technical catalog. The scene should leave the human participant room to respond rather than scripting their actual choices.
 
 Format the result in two parts:
 
 1. **Written roleplay:** suggested dialogue and stage directions, with clear speaker labels. Include natural pauses for the other participant's reply; do not dictate their response. Give each suggested physical beat its exact catalog button label in a separate stage direction.
-2. **Scene execution worksheet:** Beat number | narrative intent | proposed actor | furniture/menu/button | observed expected state | agreement/prerequisite | alternative if unavailable | confidence.
+2. **Scene execution worksheet:** Beat number | narrative intent | proposed actor | furniture/menu/button | observed expected state | runtime prerequisite | alternative if unavailable | confidence.
 
 Use the observed button spelling (including VideoConfere and Stradle where applicable) rather than inventing menu controls. Where a full path or actor binding is uncertain, label it “verify in-world” instead of pretending it is an executable command. Treat the candidate descriptions as suggested visual outcomes, not promises. Exclude hover-only actions from the primary execution sequence unless explicitly marked optional and awaiting validation. Do not use unrelated inventory deliveries as poses.
 
