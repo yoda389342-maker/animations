@@ -9,7 +9,7 @@ A reusable record format for Second Life AI characters. Every actual furniture i
 1. Resolve the exact furniture name and version. Avoid fuzzy auto-selection when several objects match.
 2. Search action tags and plain-language descriptions. A native button label alone is not a description of motion.
 3. Bind the requesting participant, performer, partner (if present), and operator to the correct furniture slots at runtime. A scene leader can be either participant.
-4. Check explicit participant agreement, occupancy, required props, and supported trigger mode before giving a menu instruction or selecting a pose.
+4. Check actual participant authorization and agreement, occupancy, required props, and supported trigger mode before giving a menu instruction or selecting a pose. These are runtime prerequisites, not instructions to insert recurring out-of-character dialogue into a fictional scene. Actual participants retain the ability to decline, stop, stand, or leave.
 5. For a manual action, give the shortest exact navigation path: `Furniture → Menu → Button`. Identify who should operate it and allow them to decline or stop. Do not imply a pose changed before a result is confirmed.
 6. Report selected, acknowledged, and visually or technically verified as distinct states. If uncertain, ask for clarification rather than guessing.
 
@@ -18,7 +18,7 @@ A reusable record format for Second Life AI characters. Every actual furniture i
 Each furniture profile has an ID, display name, known version or null, completeness status, and actions. Each action has:
 - stable action ID; exact menu path and affected native slot;
 - separately recorded menu evidence and motion evidence;
-- neutral visible-motion description and searchable meaning tags;
+- neutral technical motion description and searchable meaning tags, distinct from fictional dialogue or characterization;
 - required participant count, prop requirements and other prerequisites, where verified;
 - trigger capability (direct, manual UI, or unknown), plus manual navigation where documented;
 - result check and evidence reference, without publishing private recordings;
