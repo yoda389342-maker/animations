@@ -64,9 +64,17 @@ Main menu labels directly visible: Boss, Employee, Love, Cuddle, D/s, Punish, Sw
 
 Give is an inventory event, not an animation. Keep it separate from scene poses.
 
+## Project creative direction and division of responsibilities
+
+The AI Bot Executive Desk project is an adult, consensual BDSM-themed Second Life companion experience centered on furniture-enabled roleplay, including negotiated dominant/submissive dynamics and spanking-desk themes. It is not intended to be a conventional office simulation. All participants are adults; participation, boundaries, safewords, and immediate stop controls are fundamental requirements.
+
+- **ChatGPT / technical layer:** Maintain factual animation evidence, menu mappings, participant bindings, scene state, consent and stop controls, branching, validation, and integration of user-supplied narrative metadata.
+- **External creative authoring (Venice):** The user manages narrative authorship and sets the desired creative tone directly in Venice. Technical handoffs should preserve the adult BDSM project context, not substitute an unrelated office theme. The technical catalog itself does not specify or generate graphic sexual prose.
+- **Integration boundary:** Keep externally authored narrative separate from the verified control catalog. Do not confuse fictional scene directions with tested furniture capabilities; no scene beat supersedes participant agreement or stop controls.
+
 ## Creative-writing brief for Venice
 
-Write one suggested interactive, character-driven Second Life roleplay for two adult fictional participants at an executive desk (Brad and Lana are optional fictional role names). Build a coherent scene with a beginning, a developing situation, a satisfying resolution and optional branches; choose a premise such as an unexpected meeting, a project deadline, or an end-of-day conversation.
+The technical reference supports an interactive, character-driven roleplay for two adult fictional participants at the Executive Desk. Preserve the project context above and the user's separately supplied creative direction. Use a coherent beginning, development, resolution, and optional branches. The participants' established roles and agreed boundaries govern the scene.
 
 Use as many **appropriate, distinct, evidenced actions** from the seating and social menus above as naturally support the story; do not force an animation just to increase coverage. An action should follow from dialogue or a meaningful scene beat. Creative premise, tone, and characterization are for the user to specify separately from this technical catalog. Each participant controls their own choices and can decline or end any interaction.
 
