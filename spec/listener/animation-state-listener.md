@@ -153,3 +153,29 @@ Validation reports must expose per-phase event counts, null sources,
 partial or open parent intervals, and limitations. Real-grid coverage is
 separate from unit-test coverage. No operational or semantic mapping is
 part of this diagnostic.
+
+## Optional script-dialog observation (design candidate)
+
+The Second Life `ScriptDialog` packet exposes an object identifier, object
+name, message, channel and ordered button labels. The pinned client library
+exposes message and object name separately rather than a dedicated title.
+See [the packet definition](https://wiki.secondlife.com/wiki/ScriptDialog)
+and [targeted llDialog documentation](https://create.secondlife.com/script/lsl-reference/functions/lldialog/).
+A displayed label is script text, not simulator-certified slot identity.
+
+The proposed read-only diagnostic accepts dialogs addressed to the observing
+client from one explicitly selected ordinary test object; disabled by
+default. The local `dialog-state.log` uses the same session and monotonic
+clock as animation and seat logs, with an independent receipt index and
+JSON payload. The message and ordered button labels are preserved verbatim
+locally; the public record contains aggregate evidence only. Never reply,
+send commands, infer menu participation or treat a dialog as evidence that
+another avatar received it. An absent or stale menu observation does not
+establish current identity. Equal ticks or nearby times do not establish
+causation. No RLV observation is part of this candidate.
+
+The fifth-session ordinary child fixture was exercised, but only root
+parents were sampled. Further repeated root-only cycles are not prioritized.
+A neutral dialog receipt test is independent of AO inventory completeness.
+Whether the client receives the expected self-targeted dialog in world
+remains unverified.
