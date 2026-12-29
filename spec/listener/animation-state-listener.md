@@ -181,8 +181,11 @@ One ordinary in-world case confirmed expected self-directed receipt and
 absence of the separately addressed human-control message in the self log.
 See [live validation](../../docs/animation-state-validation.md#live-selected-object-dialog-receipt--2026-12-29).
 The matching companion logs also establish cross-stream time alignment;
-all sampled parent values were zero. No third-party slot identity,
-seat-associated label, or continuous state is established.
+all sampled parent values were zero in the touch test. A subsequent ordinary
+seated test passed exact dialog receipt between two occupied samples of the
+same root; the fixture independently reported a child sitter. The label
+remains furniture-asserted. No third-party slot identity or continuous
+state is established. See [seated test evidence](../../docs/animation-state-validation.md#live-ordinary-seated-dialog-acceptance--2026-12-29).
 
 ### Dialog-label provenance and freshness
 

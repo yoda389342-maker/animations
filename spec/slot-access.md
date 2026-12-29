@@ -112,3 +112,12 @@ Where a documented menu format explicitly identifies slot labels, preserve
 exact display text; absent or ambiguous labels mean no slot claim. Do not
 infer participation from a label or menu visibility alone. This is a
 provenance clarification, not a change to catalog schemas or a control map.
+
+### Result of the ordinary seated-dialog test (2026-12-29)
+
+Passed the controlled fixture acceptance: one expected self-directed dialog
+was bracketed by samples of the same resolved nonzero root, 25.4286 ms
+before and 974.3642 ms after receipt. The owner-only fixture separately
+reported the monitored avatar at the child target. Direct parent remained
+root in all 61 nonzero samples. See the [aggregate validation report](../docs/animation-state-validation.md#live-ordinary-seated-dialog-acceptance--2026-12-29).
+The finding is sampled and fixture-specific; labels remain furniture-asserted.

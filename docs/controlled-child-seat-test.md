@@ -110,3 +110,12 @@ verified. Fixture ground truth may support participation in this specific
 ordinary occupancy test; it cannot justify assigning participation for other
 actions or undocumented slots. No executable menu mapping, automated
 dialog reply, or catalog changes are part of this diagnostic.
+
+### Result of the ordinary seated-dialog test (2026-12-29)
+
+Passed the controlled fixture acceptance: one expected self-directed dialog
+was bracketed by samples of the same resolved nonzero root, 25.4286 ms
+before and 974.3642 ms after receipt. The owner-only fixture separately
+reported the monitored avatar at the child target. Direct parent remained
+root in all 61 nonzero samples. See the [aggregate validation report](../docs/animation-state-validation.md#live-ordinary-seated-dialog-acceptance--2026-12-29).
+The finding is sampled and fixture-specific; labels remain furniture-asserted.

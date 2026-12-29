@@ -305,3 +305,61 @@ agent's own dialog while the sampled parent episode is active. It need
 not repeat the already exercised child-parent classification or AO audit.
 A received label remains an object-script claim, not simulator-certified
 slot identity even when temporally associated with occupancy.
+
+## Live ordinary seated-dialog acceptance — 2026-12-29
+
+**PASS for the controlled ordinary fixture.** The operator installed the
+diagnostic in the fixture root (link 1) and supplied its owner-only SEND,
+STILL_OCCUPIED and COMPLETE messages. The fixture reported the monitored
+avatar at its declared child target (link 2) at send time and at the
+subsequent hold check. The two fixture identifiers and target matched the
+private monitor evidence; the script's bracketed label matched that declared
+seat. Minute-resolution viewer chat corroborates the test, not packet order.
+
+All four local artifacts were independently checked using the shared
+session identity and monotonic time:
+
+| Observation | Result |
+| --- | ---: |
+| Animation rows | 89 |
+| Seat samples | 90 |
+| Exact indexed animation/seat joins | 89 / 89 |
+| Independent periodic seat samples | 1 |
+| Nonzero parent samples | 61 |
+| Zero parent samples | 29 |
+| Unresolved parent samples | 0 |
+| Nonzero samples resolving to the fixture root | 61 / 61 |
+| Direct parent equal to fixture root | 61 / 61 |
+| Direct parent equal to declared child | 0 |
+| Self-directed dialog rows | 1 |
+| Expected sender, label, message, channel and ordered buttons | exact match |
+| First sampled nonzero parent, elapsed | 11.512933 s |
+| Dialog receipt, elapsed | 16.6335597 s |
+| First sampled parent clearance, elapsed | 64.939624 s |
+| Closest occupied sample before receipt | 25.4286 ms |
+| Closest occupied sample after receipt | 974.3642 ms |
+
+The bracketing samples are distinct, strictly on either side of the dialog,
+for the same self avatar, session, and simulator, with the same nonzero
+resolved fixture root. No intervening cleared parent, unknown sample, or
+different root exists. The dialog text, sender and recipient match the
+fixture's reported child-seat send. Wall-versus-monotonic relative-time
+residual for the supplied rows is under 1 ms. The previous unseated touch
+case remains the independent contrast.
+
+The session ended without completing the baseline; object occupancy during
+candidate capture is recorded. This is intentional for the receipt test
+and confers no AO-baseline acceptance. Root-only reporting remains the
+observed parent-channel limitation. No further root/child distinction
+or AO audit is needed for this diagnostic.
+
+**Bounded conclusion:** an ordinary scripted seat label can be received
+while the agent is observed occupying the sending fixture's root, with
+independent fixture evidence for the child sit target in this specific
+case. The label remains furniture-asserted; the simulator parent sample
+does not identify the child or independently verify the label. This is
+not a test of third-party menu formats, ongoing slot identity,
+participation in other actions, animation causation, or executable
+menu control. Different-object negative filtering is tested offline,
+not newly exercised here. Publish aggregate evidence only; retain raw
+identifiers and messages privately.
