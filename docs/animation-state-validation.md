@@ -245,9 +245,41 @@ kept private.
 Prioritize an ordinary self-addressed script-dialog receipt test rather than
 repeating root-only seating tests. The protocol and exact pinned client API
 expose message/object-name text, sender object ID, channel and button labels;
-there is no dedicated native-slot field. A dialog-observation candidate is
+there is no dedicated native-slot field. A dialog-observation candidate
 passed offline implementation checks (91 .NET and 25 Python tests,
 including two focused dialog-capture tests). It is read-only, scoped to a selected test object,
 and does not infer current slot identity or interact with menus. The parent
 channel remains valid for sampled object occupancy; no native slot is
-established. No in-world dialog test has yet been performed.
+established. The first ordinary in-world dialog test is documented below.
+
+## Live selected-object dialog receipt — 2026-12-29
+
+An ordinary owner-controlled test prim sent distinct dialogs to the human
+viewer and the monitored agent after one owner touch (neither avatar
+needed to sit). The viewer screenshot showed the human-control dialog
+and the fixture's report of both sends. Independent inspection of the
+supplied local dialog log found:
+
+| Check | Result |
+| --- | --- |
+| Dialog rows (excluding header) | 1 |
+| Recipient | Self, same monitored agent as prior evidence |
+| Sender object ID | Exact match to the selected test prim |
+| Message, channel, ordered button labels | Exact expected test values |
+| Self-directed receipt index | 1 |
+| Human-control message in self log | 0 |
+| Monotonic receipt timestamp | 14.1151188 s after monitor start |
+| Capture phase | baseline_capture |
+
+**Pass for this ordinary self-directed receipt case and the observed
+human-recipient negative control.** No menu response was required or
+recorded. The capture is independent of AO baseline completion; its
+baseline phase is preserved, not marked validated. The supplied dialog
+log is from a fresh session and structurally consistent, but companion
+animation/seat logs from this session were not supplied, so exact
+cross-stream live clock correlation was not independently replayed.
+A different object's filtering was checked offline, not in this live
+case. The dialog's displayed label is script text, not proof of physical
+seat occupancy, persistent slot identity, or action execution. No raw
+avatar/object identifiers, channel values, or viewer screenshot are
+published.

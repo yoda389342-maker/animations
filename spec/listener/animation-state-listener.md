@@ -154,7 +154,7 @@ partial or open parent intervals, and limitations. Real-grid coverage is
 separate from unit-test coverage. No operational or semantic mapping is
 part of this diagnostic.
 
-## Optional script-dialog observation (design candidate)
+## Optional script-dialog observation (ordinary receipt tested)
 
 The Second Life `ScriptDialog` packet exposes an object identifier, object
 name, message, channel and ordered button labels. The pinned client library
@@ -177,5 +177,7 @@ causation. No RLV observation is part of this candidate.
 The fifth-session ordinary child fixture was exercised, but only root
 parents were sampled. Further repeated root-only cycles are not prioritized.
 A neutral dialog receipt test is independent of AO inventory completeness.
-Whether the client receives the expected self-targeted dialog in world
-remains unverified.
+One ordinary in-world case confirmed expected self-directed receipt and
+absence of the separately addressed human-control message in the self log.
+See [live validation](../../docs/animation-state-validation.md#live-selected-object-dialog-receipt--2026-12-29).
+This does not verify third-party slot identity or continuous state.
