@@ -21,6 +21,7 @@ The catalog is a shared documentation reference. A separate authorized test clie
 
 - [Animation-state listener specification](spec/listener/animation-state-listener.md) — read-only telemetry; occupancy and optional source IDs are separate evidence.
 - [Public validation report](docs/animation-state-validation.md) — aggregate results from three sessions, current limitations and remaining live checks.
+- [Slot access and participation](spec/slot-access.md) — standalone read-only documentation standard for ordinary multi-seat objects.
 
 ## Planned layout
 
