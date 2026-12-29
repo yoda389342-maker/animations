@@ -207,12 +207,35 @@ procedure validation and inventory completeness are not established. No
 outfit label was recorded.
 
 **Decision:** repeat scanner consistency and the three observed ordinary
-seat cycles are supported. A distinct linked-child parent is not observed.
-Independent fixture evidence is missing: without a contemporaneous
-`SEAT_FIXTURE` record establishing that a child sit target was occupied,
-the root-only observations cannot distinguish a direct-root test from
-a simulator reporting the root for a child seat. The child test remains
-unverified, not failed; native slot identification is not established.
-Obtain existing fixture evidence if available before scheduling another
-test. No new AO scan or repeated arbitrary seat cycle is needed solely
-to resolve this question.
+seat cycles are supported. Supplemental owner evidence below resolves the
+previous missing-fixture-evidence gap; direct-child observation remains
+unestablished.
+
+### Supplemental child-seat confirmation (same session)
+
+The owner supplied a viewer chat excerpt identifying a ready child seat (link
+number 2, with distinct root and child UUIDs), followed by a child-occupied
+message naming the active authorized other avatar and child-empty messages.
+The fixture root UUID exactly matches all six nonzero parent samples for
+that avatar. The supplied child UUID does not occur as a sampled parent.
+The occupied and first empty messages are both timestamped in the 08:05
+minute of the viewer clock. When converted to the same local time, the
+monitor has two entries into that root during that minute (at approximately
+:39 and :56); both use the root itself as direct parent. The first ends at
+approximately :48. All three entries across the session have root-only
+samples and observed clearances.
+
+**Updated decision:** the owner-reported fixture evidence establishes that
+a child sit target was exercised, and the corresponding session shows
+root-only reporting for that avatar and object. The direct-child
+observation criterion was not met. The supplied chat has minute resolution,
+so it cannot prove exact temporal overlap with a specific monitor row or
+uniquely identify the episode. This is a bounded root-only finding, not
+proof that the simulator universally reports roots, nor proof of third-party
+slot identity. The self avatar did not sit in this session. The fixture
+script revision is not independently established by the chat excerpt.
+
+Preserve the sampled root as occupancy evidence; do not assign a child
+or slot from it. No repeat AO inventory audit or baseline is needed to
+interpret this session. Raw avatar/object identifiers and viewer chat are
+kept private.

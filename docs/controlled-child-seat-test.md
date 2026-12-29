@@ -1,7 +1,7 @@
 # Controlled ordinary child-seat test
 
 **Status:** proposed fixture, API behavior checked against Second Life Wiki;
-not compiled or executed in-world. Use disposable new prims, not existing
+the exact published script revision has not been verified in-world. Use disposable new prims, not existing
 furniture. The monitor is read-only; this separate fixture sets ordinary
 sit targets and reports actual occupancy of each target to its owner.
 
@@ -62,3 +62,12 @@ are needed for this independent parent-observation test.
 
 Remove or put away the disposable fixture after validation; do not modify
 other furniture. No controller or catalog integration is part of this test.
+
+## 4. Observed case (2026-12-29)
+
+Owner-supplied fixture chat confirms an ordinary link-2 child was occupied
+by the active authorized other avatar. The root and sitter IDs match the
+monitor, which samples only the root; no distinct child parent is sampled.
+The viewer clock has minute resolution, so exact packet alignment is not
+established. This is a root-only session result with an exercised child,
+not a direct-child pass. See [the fifth-session evidence](animation-state-validation.md#supplemental-child-seat-confirmation-same-session).
