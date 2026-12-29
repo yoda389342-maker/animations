@@ -71,3 +71,42 @@ monitor, which samples only the root; no distinct child parent is sampled.
 The viewer clock has minute resolution, so exact packet alignment is not
 established. This is a root-only session result with an exercised child,
 not a direct-child pass. See [the fifth-session evidence](animation-state-validation.md#supplemental-child-seat-confirmation-same-session).
+
+## Ordinary seated dialog receipt — next acceptance test
+
+Use the existing controlled two-prim fixture with independently established
+root and child sit targets. The supplemental diagnostic script emits a
+neutral bracketed label corresponding to the target on which the monitored
+agent is observed by the fixture, after a short hold. It does not modify sit
+targets or trigger animations. The exact object UUID is selected in the
+existing read-only dialog launcher; no AO scan or baseline completion is
+required. The separate ordinary touch test remains the unseated receipt
+control (not necessarily the same sending prim). The fixture's private
+sitter ID and raw chat are not published.
+
+Acceptance is evaluated once from the matching session artifacts:
+
+- The dialog is self-addressed; its selected sender and root relationship
+  match the known fixture. The text has one unambiguous bracketed label
+  matching a declared fixture seat, with the fixture independently reporting
+  the monitored agent at that target.
+- At least one sampled nonzero parent observation precedes and one follows
+  the dialog receipt, for the same avatar, session and simulator, with the
+  same resolved fixture root. No observed clearance, changed root, or loss
+  of tracking intervenes. Compare elapsed monotonic ticks, not viewer chat
+  minutes. This is a sampled association, not proof of uninterrupted
+  occupancy between samples or that the script caused an animation.
+- Archive the matching dialog, animation, seat and baseline files and
+  supplemental fixture ground truth privately. Publish aggregate results.
+
+A receipt outside the bracketing parent interval, an absent/ambiguous label,
+a label not declared by the fixture, missing fixture ground truth, or
+unresolved/contradictory parent data is **inconclusive**, not a pass and not
+grounds for automatic retries. A root-only parent result is sufficient for
+the object association; resolving a distinct child is not required.
+
+A script-reported label is always furniture-asserted, never simulator-
+verified. Fixture ground truth may support participation in this specific
+ordinary occupancy test; it cannot justify assigning participation for other
+actions or undocumented slots. No executable menu mapping, automated
+dialog reply, or catalog changes are part of this diagnostic.
