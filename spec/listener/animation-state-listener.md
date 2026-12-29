@@ -180,4 +180,21 @@ A neutral dialog receipt test is independent of AO inventory completeness.
 One ordinary in-world case confirmed expected self-directed receipt and
 absence of the separately addressed human-control message in the self log.
 See [live validation](../../docs/animation-state-validation.md#live-selected-object-dialog-receipt--2026-12-29).
-This does not verify third-party slot identity or continuous state.
+The matching companion logs also establish cross-stream time alignment;
+all sampled parent values were zero. No third-party slot identity,
+seat-associated label, or continuous state is established.
+
+### Dialog-label provenance and freshness
+
+A menu label extracted from a script dialog is **furniture-asserted**. The
+simulator delivered the text, not a native slot identifier. Keep the
+sender object, raw observed text, self recipient, session, and monotonic
+receipt timestamp as separate provenance evidence in private observations.
+An independently sampled occupied object can corroborate association with
+that object, not upgrade its script's slot claim to simulator-verified.
+The label is sampled, never assumed to persist: an exit, object or region
+change, tracking loss, or stale observation leaves current identity unknown.
+Where a documented menu format explicitly identifies slot labels, preserve
+exact display text; absent or ambiguous labels mean no slot claim. Do not
+infer participation from a label or menu visibility alone. This is a
+provenance clarification, not a change to catalog schemas or a control map.

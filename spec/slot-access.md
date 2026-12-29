@@ -97,3 +97,18 @@ Before accepting a factual ordinary seat record, check that source and
 conditions are recorded, slot status and participation are separate, and
 uncertainty is preserved. This standalone draft neither changes live bot
 behavior nor claims an implemented or validated catalog integration.
+
+### Dialog-label provenance and freshness
+
+A menu label extracted from a script dialog is **furniture-asserted**. The
+simulator delivered the text, not a native slot identifier. Keep the
+sender object, raw observed text, self recipient, session, and monotonic
+receipt timestamp as separate provenance evidence in private observations.
+An independently sampled occupied object can corroborate association with
+that object, not upgrade its script's slot claim to simulator-verified.
+The label is sampled, never assumed to persist: an exit, object or region
+change, tracking loss, or stale observation leaves current identity unknown.
+Where a documented menu format explicitly identifies slot labels, preserve
+exact display text; absent or ambiguous labels mean no slot claim. Do not
+infer participation from a label or menu visibility alone. This is a
+provenance clarification, not a change to catalog schemas or a control map.

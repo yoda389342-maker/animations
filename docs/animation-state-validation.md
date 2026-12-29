@@ -274,12 +274,34 @@ supplied local dialog log found:
 **Pass for this ordinary self-directed receipt case and the observed
 human-recipient negative control.** No menu response was required or
 recorded. The capture is independent of AO baseline completion; its
-baseline phase is preserved, not marked validated. The supplied dialog
-log is from a fresh session and structurally consistent, but companion
-animation/seat logs from this session were not supplied, so exact
-cross-stream live clock correlation was not independently replayed.
+baseline phase is preserved, not marked validated. The supplied dialog log was initially reviewed on its own; the matching
+companion files were subsequently located and correlated below.
 A different object's filtering was checked offline, not in this live
 case. The dialog's displayed label is script text, not proof of physical
 seat occupancy, persistent slot identity, or action execution. No raw
 avatar/object identifiers, channel values, or viewer screenshot are
 published.
+
+### Companion artifact correlation (same live dialog session)
+
+The owner's saved animation, seat and baseline files were located and
+independently compared with the dialog log. All four share one session
+identity; every animation and seat row belongs to the same self avatar.
+All 113 animation rows match 113 seat rows exactly on the indexed event
+and timestamps, with no independent periodic rows in this session.
+The dialog arrived at 14.1151188 s on the shared monotonic clock. The
+nearest seat observations were 468.2621 ms before and 531.8798 ms after
+dialog receipt; both explicitly report no object parent. All 113 seat
+samples report no object parent, and no sample is unresolved. Observed
+wall-versus-monotonic relative-time residual stays below 1 ms for these
+records (millisecond wall-clock precision). Baseline completion is false.
+
+**Decision:** cross-stream session association and time alignment pass
+for this touch test, but occupancy is absent in all sampled records.
+This does not demonstrate a dialog label while the agent is seated.
+A subsequent ordinary co-observation test should independently establish
+a seat target and the corresponding seated agent, then obtain the
+agent's own dialog while the sampled parent episode is active. It need
+not repeat the already exercised child-parent classification or AO audit.
+A received label remains an object-script claim, not simulator-certified
+slot identity even when temporally associated with occupancy.
