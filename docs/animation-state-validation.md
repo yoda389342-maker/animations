@@ -246,7 +246,8 @@ Prioritize an ordinary self-addressed script-dialog receipt test rather than
 repeating root-only seating tests. The protocol and exact pinned client API
 expose message/object-name text, sender object ID, channel and button labels;
 there is no dedicated native-slot field. A dialog-observation candidate is
-being evaluated offline. It is read-only, scoped to a selected test object,
+passed offline implementation checks (91 .NET and 25 Python tests,
+including two focused dialog-capture tests). It is read-only, scoped to a selected test object,
 and does not infer current slot identity or interact with menus. The parent
 channel remains valid for sampled object occupancy; no native slot is
 established. No in-world dialog test has yet been performed.
