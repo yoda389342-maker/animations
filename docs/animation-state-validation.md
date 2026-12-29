@@ -86,3 +86,83 @@ There is no verified animation semantic mapping or catalog-driven control
 claim in this report.
 
 For the evidence model, see [listener specification](../spec/listener/animation-state-listener.md).
+
+## Fourth live diagnostic — AO-enabled session (2026-12-29)
+
+The four supplied local artifacts (`state.log`, `seat-state.log`, `baseline.json`,
+`ao-inventory.json`) share the same session identity. Independent validator
+replay returned consistent integrity. Raw identifiers, private inventory labels,
+and raw logs are not published.
+
+| Observation | Result |
+| --- | ---: |
+| Session duration | 319.559 s |
+| Explicit baseline completion | 279.486 s |
+| Animation rows | 391 |
+| Seat samples | 395 |
+| Exact animation-to-seat joins | 391 |
+| Independent periodic samples | 4 |
+| Baseline animation rows (no object parent) | 329 |
+| Post-baseline rows with no object parent | 35 |
+| Post-baseline rows with a nonzero object parent | 27 |
+| Set changes among parent-present rows | 15 |
+| Metadata-only changes among parent-present rows | 12 |
+
+No nonzero parent was sampled during the baseline. Both tracked avatars
+had one complete parent entry and clearance episode, ending with zero
+parent. The same root was sampled for both, with a last-sample overlap
+estimate of 13.688495 s and initial sample skew of 3.885272 s. All 28
+resolved-parent samples (19 self, 9 authorized other) had direct parent
+equal to root; zero distinct child/root samples. This is a successful
+ordinary shared-root test, not a test of a seat explicitly on a child prim.
+No native slot is established. The other configured avatar remained
+untracked. Source fields were again absent for every observed active-other
+addition/removal and metadata entry.
+
+### AO scanner
+
+| Inventory and runtime evidence | Result |
+| --- | ---: |
+| AO loader mode | loaded |
+| Available set folders | 4 |
+| Candidate set state folders | 25 |
+| Entries encountered / resolved | 53 / 53 |
+| Distinct resolved animation asset IDs | 52 |
+| Entries in loader-supported state folders | 25 |
+| Entries in other state folders | 28 |
+| Successful returned remote folder reads | 29 / 29 |
+| Projected / actually loaded selections | 8 / 8 |
+| Actual versus projected state-to-asset map | exact match |
+
+The attempted set label matches the candidate set's base label. Every
+actual selection references an asset in the enumerated candidate set.
+The baseline file's configured self AO candidate IDs equal the eight
+distinct actual loaded IDs. The scan finished without warnings or failure;
+inventory completeness was still explicitly unverified. Compared with
+the earlier static inventory snapshot (54 links, 26 supported-state
+entries), this live read has one fewer Running entry; the reason for
+the difference is unknown. Do not infer deletion, missing permission,
+or scan completeness from the difference. The scanner does not enumerate
+the contents of the other three listed sets. No operator outfit label was
+recorded.
+
+Only one of 14 distinct observed self baseline IDs belongs to the
+eight actually loaded selections (also one of 14 in the 52 enumerated
+assets). During observation with a nonzero parent, two of nine self
+added animation entries matched a loaded selection. These facts confirm
+that configuration membership alone cannot characterize all active
+animations and that configured AO membership can be observed alongside
+object occupancy; neither establishes animation causation. The other
+avatar's AO is not enumerated. The candidate baseline procedure itself
+is still not marked independently validated.
+
+### Acceptance decision
+
+Pass for the observed scanner case: authorized inventory resolution,
+eight actual/projection matches, correct session association, AO-enabled
+read-only monitoring, and exact replay joins. Prior occupancy-only
+claims remain bounded to sampled evidence. Genuine linked-child seat
+parent versus root and independent native slot identity remain open.
+Do not repeat an arbitrary shared-root test to claim linked-child
+acceptance; the next targeted ordinary test must use a seat whose direct
+parent is independently known to be a child prim.
