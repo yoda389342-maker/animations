@@ -74,6 +74,53 @@ This extends the existing evidence-first record format. It is a documentation st
 
 The semantic fields supplement the factual evidence layer; they do not replace it. Existing profiles retain their current schema version and completeness status until intentionally migrated and validated. New records should link to their source evidence without publishing the source footage. This update defines documentation fields only; it adds no animation assets, action mappings or controller code.
 
+## Visual annotation run standard (schema 0.4.0)
+
+### Scope and destination
+
+This is a factual, non-graphic visual-evidence format for recorded furniture clips, including footage containing adult content. It does not generate scenes, assign animation names, establish native commands, or serve as a writer or execution gate.
+
+Add one optional `description` object per clip alongside its existing `observed_scene`. Preserve the existing `observed_scene` value and all source evidence. Set the description schema version to `0.4.0`; do not claim that prior records have been migrated merely because this procedure is documented. Semantic classifications belong in a separate layer, not within factual observations. Leave unsupported details unassessed.
+
+### Run procedure
+
+1. Work with one clip at a time in an isolated review context. Supply only that clip's ID, its media, and its source-specific information. Do not use earlier clips or their annotations to infer this clip's contents.
+2. Sample a frame at t=0 for dialog evidence only. Transcribe readable dialog text literally when relevant to ordinary furniture functionality; use null for illegible or unreviewed elements. A visible button is not proof of a click, menu path, or selection.
+3. Select one representative annotation frame after the first second of footage, while the pose is legible. Do not use the initial blending interval as an established pose. Record the actual source-relative timestamp.
+4. Request a second annotation frame only if the first is occluded or appears to be mid-transition, or when a specific non-graphic change requires corroboration. If no usable alternative exists, retain the record and set `needs_reframe: true`.
+5. Pass 1: record directly visible, non-graphic geometry, camera, furniture and interface evidence; do not infer the animation name, intended behavior, or trigger.
+6. Pass 2: classify supported observations using the applicable field vocabulary, leave unknown or out-of-scope values null, and record only genuinely inferred fields in the per-frame `inference` array.
+7. Return one valid JSON object, with both passes represented within its data rather than separate prose. Retain the source timestamps and source references. Do not publish private recordings or unobscured private imagery in this public repository.
+
+### Description fields
+
+| Field | Rule |
+| --- | --- |
+| `clip_id` | Existing immutable source clip ID. |
+| `schema_version` | `0.4.0` for this annotation format. |
+| `status` | `inferred-only` for an unvalidated description-layer entry. Never mark a representative-frame description as verified execution. |
+| `visual.frames[].t` | Actual clip-relative timestamp in seconds. |
+| `visual.frames[].frame_validity` | `clean`, `mid-transition`, `occluded`, `off-frame`, or null. Use occluded when the relevant observation is not adequately visible. |
+| `visual.frames[].camera` | `front`, `side`, `oblique`, `elevated`, `over-shoulder`, `along-bed`, `low`, `rear`, or null. |
+| `visual.frames[].actors` | Stable A/B identifiers within the clip, only when distinguishable. Ordinary non-graphic posture, anchor, and broad visual coverage may be recorded using bare nullable values. Do not switch identities after a change in pose. If identity is uncertain, state that in notes. |
+| `visual.frames[].arrangement` | Broad, ordinary relative positioning where it can be described non-graphically and unambiguously; otherwise null. |
+| `visual.frames[].contacts` | Ordinary furniture/support contact observations, if assessable. Use an empty array only when absence of relevant contact was actually observed; null means unassessed. Do not populate detailed sexual anatomy/contact classifications. |
+| `visual.frames[].motion_cue` | Directly visible ordinary motion cue, if any. Null when static or unassessed; do not infer a movement sequence from one still. |
+| `visual.frames[].notes` | Brief factual notes on visibility, actor identity, furniture, props or limitations. |
+| `visual.frames[].inference` | Array of only indirectly inferred fields, each with field path, confidence in [0,1], and concise evidence basis. Directly observed fields need no redundant status wrapper. |
+| `visual.dialog_at_t0` | Readable ordinary interface evidence: visible buttons, visibly highlighted item (if established), page indicator; retain unknowns as null. |
+| `visual.what_changes_between_frames` | Corroborated non-graphic scene-state change, or null if fewer than two usable frames or no change established. |
+| `needs_reframe` | True if no adequate annotation frame is available; otherwise false when assessed. |
+| `semantic` | Separate optional assessment object, empty or null until authorized non-graphic interpretation is available. |
+
+### Data integrity
+
+- Bare enum values remain readable; use null for not assessed, unknown or unsupported values.
+- Use `[]` to report assessed absence, not lack of review. Never fabricate a contact entry to fill an array.
+- Record no executable command mappings, writer instructions, or verified action claims in the description layer.
+- A frame sequence does not establish click timing, animation duration, looping or operational capability unless independently supported.
+- The catalog retains raw source identity, source evidence, and prior factual observations. The annotation layer is supplemental and does not overwrite those records.
+
 ## Scene planning
 
 Before a scene, select the exact item and load its specific profile. A reusable scene plan expresses intent, available actions, conditions, possible next steps and fallback paths. Adapt to the participant's response instead of following a rigid sequence; stop or ask for clarification when a transition, request, or current state is unknown. Keep proposed flows separate from the evidence of actual furniture operation.
