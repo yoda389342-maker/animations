@@ -1,114 +1,155 @@
 # Animation State Listener — specification
 
-**Status:** implementation candidate; live-grid validation pending.  
-**Dependency:** LibreMetaverse 3.1.6, AvatarManager.AvatarAnimation.  
-**Scope:** general-purpose, read-only animation telemetry and ordinary furniture diagnostics.
+**Status:** read-only listener implemented in a separate test client; partial
+ordinary live-grid acceptance. See the [public validation report](../../docs/animation-state-validation.md).
+**Dependency:** LibreMetaverse 3.1.6, AvatarManager.AvatarAnimation.
+**Scope:** general-purpose, opt-in animation telemetry and ordinary seating diagnostics.
 
 ## 1. Purpose and non-goals
 
-Observe simulator animation events to detect avatar state changes without using
-screen imagery or chat. Do not trigger animations, click menus, send scripted
-object messages, update a catalog, infer an animation name or meaning, or
-modify narrative/conversation behavior.
+Observe simulator animation events and cached object-parent state independently
+without using imagery or chat. Do not trigger animations, click menus, send
+object messages, update catalogs, infer animation names or meaning, or modify
+conversation behavior. This is not an executable controller.
 
-## 2. Evidence boundaries
+## 2. Evidence model
 
-The event carries observed avatar identity and a list of animation UUIDs,
-sequence values, and source-object UUIDs when supplied. These are simulator
-observations, not proven furniture attribution or verified semantics.
-Keep future interpretations separate from raw observations. A source that is
-absent stays unknown unless separately supported by positive evidence; source
-presence alone does not establish membership in a particular linkset.
+Keep these distinct:
 
-## 3. Observation scope and privacy
+- Raw animation observations: avatar, active animation UUIDs, sequence and
+  optional source UUID. Preserve null and duplicates.
+- Cached occupancy observations: simulator scope, direct parent, resolved
+  root, resolution status and time of sample.
+- Interpretation: not part of the read-only listener; no inferred cause or
+  semantic value is written into verified observations.
 
-Opt-in per diagnostic session, disabled by default. Self only by default;
-an explicitly opted-in, preconfigured authorized owner can be included.
-Discard unrelated and auto-paired avatars. No name resolution or chat content
-is required. Keep raw event logs on the operator's own machine; do not publish
-them or private recordings to this repository.
+A source UUID is opportunistic evidence, not mandatory and not necessarily
+the seat parent. Existing live evidence demonstrates missing and differing
+source fields. A nonzero resolved parent supports sampled occupancy;
+it does not prove that a particular animation came from that object.
+AO, gestures and unrelated animations may coexist. Do not use exclusion
+from an incomplete AO list to infer causation.
 
-## 4. Baseline phase
+## 3. Scope and privacy
 
-Before ordinary furniture testing, establish a per-avatar, per-session AO and
-background baseline:
+Disabled by default. Self only by default; a separately opted-in authorized
+avatar may be included. Discard unrelated avatars. Keep raw event logs
+on the operator's machine; never publish raw identifiers, private chat,
+credentials or recordings.
 
-- Disable third-party AO HUDs or document a known fixed configuration. The
-  optional diagnostic flag in AI Bot skips its own AO initialization only.
-- Record ordinary idle, typing, walking, ground sitting, standing, and gestures.
-- Include a 120-second quiet observation interval with no furniture occupied.
-- Capture the unique observed UUIDs and separate configured AO candidates.
+## 4. Baseline
 
-The implementation writes a timed baseline candidate file with an adjustable
-capture window (default 240 s, range 120–3600). A completed time window
-does not automatically validate the procedure or establish AO membership.
+Per avatar and session:
 
-## 5. Set comparison
+1. Record whether third-party AO is disabled, enabled with a known
+   configuration, or unknown. An application AO bypass does not disable
+   unrelated AO systems.
+2. Where an independently known AO configuration is available, enumerate
+   the entire configured animation set rather than extrapolating from
+   a short observation window. Distinguish configured membership from
+   observed candidate UUIDs; unresolved entries and unavailable sources
+   are gaps, not verified nonmembers.
+3. Capture ordinary idle, typing, walking, ground sitting, standing and
+   gestures. Include a quiet interval of at least 120 seconds without
+   object occupancy.
+4. Complete the timed candidate baseline before ordinary seating tests.
+   Default capture minimum is 240 seconds (configurable 120–3600);
+   operator acknowledgement can be required. A timer or acknowledgement
+   is not AO membership validation. Preserve potential contamination
+   when a nonzero parent is sampled before the boundary.
 
-Maintain a previous active set per avatar. Initial observation is labeled
-initial_snapshot, not a proven animation-start event. For subsequent events,
-calculate added and removed UUID sets, metadata changes for common UUIDs, and
-unchanged count. Preserve sequence and source on each individual animation,
-including source-only or sequence-only changes. Do not use numeric sequence
-comparison to determine recency; equality is sufficient and sequence values
-can wrap. Do not drop exact duplicate events. Flag repeated UUID entries
-within a packet and preserve the duplicate packet observations; retain the
-first entry when computing the state instead of guessing which is newest.
+If source enumeration is unavailable, report the candidate as incomplete;
+do not assume observed IDs exhaust the AO.
 
-## 6. Local log format
+## 5. Animation events
 
-One directory per session UUID. The append-only state.log uses TSV with JSON
-arrays for nested values:
+Maintain an independent active set per avatar. Initial observation is
+`initial_snapshot`, not a proven start. Compare sets for additions/removals
+and per-UUID metadata changes, including sequence-only and source-only changes.
+Do not compare sequence values numerically to decide recency; equality
+is sufficient and sequence can wrap. Keep exact duplicate events and packet
+duplicates; retain first entry when computing a repeated UUID's active state.
+
+## 6. Local logs
+
+Append-only TSV with JSON nested values; one directory per session. No
+semantic labels or catalog assignments in the raw logs.
+
+### state.log
 
 | Column | Meaning |
 | --- | --- |
-| ts_wall | UTC ISO 8601 timestamp with millisecond precision |
-| ts_mono_ticks | Elapsed monotonic TimeSpan ticks (100 ns); ordering within this listener |
+| ts_wall | ISO 8601 wall timestamp |
+| ts_mono_ticks | Elapsed monotonic 100 ns ticks; ordering inside listener |
 | session_id | Random session UUID |
-| avatar_uuid | Observed, explicitly scoped avatar |
+| avatar_uuid | Explicitly scoped observed avatar |
 | avatar_role | self or other |
 | phase | baseline_capture or observation |
 | kind | initial_snapshot, set_change, metadata_change, duplicate_event |
-| added | JSON array of animation observations |
-| removed | JSON array of previous animation observations |
-| metadata_changes | JSON array of before/after per-UUID observations |
+| added / removed | Arrays of per-animation observations |
+| metadata_changes | Before/after observations for common UUIDs |
 | unchanged_count | Number of unchanged active entries |
-| duplicate_animation_ids | JSON array of duplicate UUIDs within the incoming packet |
-| duplicate_packet_entries | JSON array of entries with duplicated IDs |
+| duplicate_animation_ids | Duplicate UUIDs within incoming packet |
+| duplicate_packet_entries | Duplicated entries as received |
+| event_index | Contiguous index for indexed monitor format |
 
-Each observation includes animationId, sequence, and sourceObjectId, which can
-be null. The initial snapshot is required to reconstruct later deltas.
-Catalog record IDs, inferred source membership, drift claims and pose names
-are not recorded by this diagnostic. baseline.json separately stores the timing
-window, observed candidate UUIDs, configured self AO candidates and
-operatorProcedureValidated: false until independently accepted.
+Each observation includes animationId, sequence and optional sourceObjectId.
+Initial snapshots enable subsequent replay.
 
-## 7. Ordinary live-grid validation gates
+### seat-state.log (indexed format)
 
-Run in order, on an owner-controlled test avatar in a region that allows bots:
+| Column | Meaning |
+| --- | --- |
+| ts_wall / ts_mono_ticks / session_id | Local time and session correlation |
+| avatar_uuid / avatar_role / phase | Scoped avatar and phase |
+| trigger | animation_sample or periodic_sample |
+| kind | initial_snapshot, seat_change, unchanged_sample |
+| animation_event_index | Exact matching event index or dash for independent periodic observations |
+| seat_observation | JSON object containing independent cached parent/root evidence |
 
-1. Capture baseline, then verify that self events arrive for ordinary
-   movements and that repeated events retain correct per-animation metadata.
-2. Test 20 ordinary single-prim chair sit/stand cycles and record discrepancies.
-   An ordinary state transition can involve multiple UUIDs; a same-set event
-   with changed metadata is not equal to a dropped event.
-3. Repeat ordinary seating with a known AO configuration. Look for
-   background changes without promoting membership guesses into facts.
-4. Test ordinary linked-prim seating. Establish whether the reported source
-   is a child, root, other object or absent. Missing sources remain unknown.
-5. If separately authorized, enable observation of the preconfigured owner's
-   avatar and repeat ordinary movements. Establish whether the client receives
-   those events; do not equate no event with unchanged state.
+Seat observation stores simulator scope, parent source, parent and root local
+IDs, optional object UUIDs and resolution status. Local IDs are simulator
+scoped. Distinguish known zero parent, unknown tracking, unresolved
+object/root and resolved root. Preserve both direct parent and root;
+do not treat a root as a distinct child slot.
 
-Record arrival coverage, source presence, metadata changes and uncertainties.
-A failed or missing observation blocks any claim of reliable detection for
-that test case. No operational or semantic mapping is part of this validation.
+Periodic samples are independent of animation receipt. A disappearance
+from tracking is unknown rather than a cleared parent. Shared-root
+last-sample overlap is not simultaneous measurement; expose sample skew and
+leave end/duration null when no terminating sample exists.
+
+### baseline.json
+
+Records candidate window, completion boundary, observed candidate UUIDs,
+configured AO candidates, sampled baseline object-parent contamination and
+whether the procedure has independently been validated. Never promote a
+candidate to verified membership by timing alone.
+
+## 7. Validation priorities (ordinary seating)
+
+1. Establish known AO configuration and candidate coverage where possible;
+   preserve unavailable or unresolved membership.
+2. Exercise an ordinary seat configured on a child prim; explicitly check
+   that observed direct parent and resolved root differ. A direct-root
+   sample does not satisfy this test.
+3. Exercise ordinary multi-seat object occupancy and clarify the distinction
+   between common root, direct parent and independent slot identity.
+4. Perform ordinary repeated chair sit/stand cycles, including mixed AO
+   activity and gestures. Establish background activity without treating
+   every event during occupancy as furniture-caused.
+5. Validate both self and explicitly authorized-other observations separately.
+   Do not assume absent packets mean unchanged state.
+
+Report exact join counts separately from event kind and sampled presence.
+State-set receipt, occupancy observation and provenance are independent
+claims; a pass of one is not a pass of the other.
 
 ## 8. Acceptance
 
-Unit tests must cover initial snapshots, addition/removal, sequence wrap,
-source metadata, duplicate events, independent avatar state, scope restrictions
-and append-only record structure. The implementation's library dependency is
-verified by source inspection; compilation and live-grid behavior must be
-reported separately. Never claim a live test passed unless its evidence was
-actually collected.
+Automated checks cover set deltas, metadata, duplicate entries, sequence
+wrap, scope, matching event indices, monotonic time, baseline boundaries,
+parent/root resolution, unknowns and independent sample triggers.
+Validation reports must expose per-phase event counts, null sources,
+partial or open parent intervals, and limitations. Real-grid coverage is
+separate from unit-test coverage. No operational or semantic mapping is
+part of this diagnostic.

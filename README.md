@@ -15,7 +15,12 @@ Keep menu labels, observed avatar behavior, and tested script triggers separate.
 - [Executive Desk starter profile](catalog/moon-song-executive-desk.json) (9 historical office-action records; partial)
 - [Cataclysmic Bed profile](catalog/good-moaning-cataclysmic-bed.json) (awaiting verified source metadata)
 
-The catalog is a shared reference for AI characters across sessions. It documents evidence and intended interfaces; no live controller is installed or tested yet.
+The catalog is a shared documentation reference. A separate authorized test client has demonstrated basic avatar control and read-only animation and occupancy monitoring in world. Partial live evidence is documented below; this repository does not deploy a controller, and catalog-driven control has not been established.
+
+## Listener and validation
+
+- [Animation-state listener specification](spec/listener/animation-state-listener.md) — read-only telemetry; occupancy and optional source IDs are separate evidence.
+- [Public validation report](docs/animation-state-validation.md) — aggregate results from three sessions, current limitations and remaining live checks.
 
 ## Planned layout
 
