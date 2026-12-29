@@ -166,3 +166,53 @@ parent versus root and independent native slot identity remain open.
 Do not repeat an arbitrary shared-root test to claim linked-child
 acceptance; the next targeted ordinary test must use a seat whose direct
 parent is independently known to be a child prim.
+
+## Fifth live diagnostic — repeat AO audit and ordinary seating (2026-12-29)
+
+The four supplied telemetry artifacts share one session identity. Independent
+offline replay found consistent integrity. This report publishes aggregate
+counts only, not logs or identifiers.
+
+| Observation | Result |
+| --- | ---: |
+| Session duration | 655.642 s |
+| Operator baseline completion | 320.489 s |
+| Animation rows | 797 |
+| Seat samples | 799 |
+| Exact animation-to-seat joins | 797 |
+| Independent periodic samples | 2 |
+| Pre-completion animation rows | 385 |
+| Post-completion rows without object parent | 406 |
+| Post-completion rows with nonzero object parent | 6 |
+| Distinct child/root samples | 0 |
+
+No object parent was sampled during the candidate baseline. The active
+authorized other avatar had three complete observed parent-entry/clearance
+episodes on the same resolved root; the durations between the observed
+entry and clearance samples were approximately 9.180, 42.029 and 10.182 s.
+All six nonzero parent samples had direct parent equal to root. Self had
+zero object-parent samples throughout, and no shared occupancy interval was
+observed. A second configured avatar remained untracked. Parent evidence
+does not establish animation provenance. The exact joins establish row
+association, not causal attribution.
+
+The AO-enabled inventory scan again resolved 53/53 entries representing
+52 distinct assets; 29/29 returned folder reads succeeded, with no recorded
+scan warnings or failures. The eight projected selections again matched
+the eight actually loaded selections. Both the item-to-asset mapping and
+the actual state-to-asset selection map matched the previous live scan.
+The eight configured candidate IDs matched the active selections; only
+one of 14 observed self baseline IDs matched those selections. Baseline
+procedure validation and inventory completeness are not established. No
+outfit label was recorded.
+
+**Decision:** repeat scanner consistency and the three observed ordinary
+seat cycles are supported. A distinct linked-child parent is not observed.
+Independent fixture evidence is missing: without a contemporaneous
+`SEAT_FIXTURE` record establishing that a child sit target was occupied,
+the root-only observations cannot distinguish a direct-root test from
+a simulator reporting the root for a child seat. The child test remains
+unverified, not failed; native slot identification is not established.
+Obtain existing fixture evidence if available before scheduling another
+test. No new AO scan or repeated arbitrary seat cycle is needed solely
+to resolve this question.
